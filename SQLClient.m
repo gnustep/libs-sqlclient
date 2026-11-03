@@ -4816,11 +4816,11 @@ validName(NSString *name)
 
 - (id) initWithCapacity: (NSUInteger)capacity
 {
-  if (nil != (self = [super init]))
-    {
-      DESTROY(content);
-      content = [[NSMutableDictionary alloc] initWithCapacity: capacity];
-    }
+  /* NB. This method is called when the instance is already initialised
+   * so it must *not* call the superclass method again.
+   */
+  DESTROY(content);
+  content = [[NSMutableDictionary alloc] initWithCapacity: capacity];
   return self;
 }
 
@@ -4877,12 +4877,12 @@ validName(NSString *name)
 
 - (id) initWithCapacity: (NSUInteger)capacity
 {
-  if (nil != (self = [super init]))
-    {
-      DESTROY(content);
-      content = [[NSCountedSet alloc] initWithCapacity: capacity];
-      added = 0;
-    }
+  /* NB. This method is called when the instance is already initialised
+   * so it must *not* call the superclass method again.
+   */
+  DESTROY(content);
+  content = [[NSCountedSet alloc] initWithCapacity: capacity];
+  added = 0;
   return self;
 }
 

@@ -1,3 +1,9 @@
+2026-01-03 Richard Frith-Macdonald  <rfm@gnu.org>
+
+	* SQLClient.m: Fix dictionary and set builders to refrain from
+	repeatedly calling initialisers (so we don't get memory allocation
+	counts messed up recording the same instance multipe times).
+
 2024-01-26 Richard Frith-Macdonald  <rfm@gnu.org>
 
 	* Postgres.m: Fix error in parsing milliseconds in timestamp.
