@@ -1,7 +1,8 @@
 dnl Process this file with autoconf to produce configure.
 
-AC_INIT(SQLClient.h)
-AC_CONFIG_HEADER(config.h)
+AC_INIT
+AC_CONFIG_SRCDIR([SQLClient.h])
+AC_CONFIG_HEADERS([config.h])
 
 if test -z "$GNUSTEP_MAKEFILES"; then
  GNUSTEP_MAKEFILES=`gnustep-config --variable=GNUSTEP_MAKEFILES 2>/dev/null`
@@ -545,5 +546,6 @@ else
 fi
 AC_MSG_RESULT(${BUNDLE})
 
-AC_OUTPUT(config.make)
+AC_CONFIG_FILES([config.make])
+AC_OUTPUT
 

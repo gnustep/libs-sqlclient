@@ -25,7 +25,7 @@ GNUSTEP_MAKE_PARALLEL_BUILDING=no
 -include config.make
 
 PACKAGE_NAME = SQLClient
-PACKAGE_VERSION = 1.9.0
+PACKAGE_VERSION = 1.9.1
 CVS_MODULE_NAME = gnustep/dev-libs/SQLClient
 CVS_TAG_NAME = SQLClient
 SVN_BASE_URL=svn+ssh://svn.gna.org/svn/gnustep/libs
