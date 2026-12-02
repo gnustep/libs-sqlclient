@@ -25,26 +25,7 @@
    $Date$ $Revision$
    */ 
 
-#import	<Foundation/NSAutoreleasePool.h>
-#import	<Foundation/NSCalendarDate.h>
-#import	<Foundation/NSCharacterSet.h>
-#import	<Foundation/NSData.h>
-#import	<Foundation/NSDate.h>
-#import	<Foundation/NSDictionary.h>
-#import	<Foundation/NSException.h>
-#import	<Foundation/NSFileHandle.h>
-#import	<Foundation/NSLock.h>
-#import	<Foundation/NSMapTable.h>
-#import	<Foundation/NSNotification.h>
-#import	<Foundation/NSNotificationQueue.h>
-#import	<Foundation/NSNull.h>
-#import	<Foundation/NSProcessInfo.h>
-#import	<Foundation/NSRunLoop.h>
-#import	<Foundation/NSString.h>
-#import	<Foundation/NSThread.h>
-#import	<Foundation/NSTimeZone.h>
-#import	<Foundation/NSUserDefaults.h>
-#import	<Foundation/NSValue.h>
+#import	<Foundation/Foundation.h>
 
 #include	"config.h"
 
@@ -509,13 +490,21 @@ connectQuote(NSString *str)
 	  else
 	    {
 	      const char	*p;
+	      const char	*q;
 
               backendPID = PQbackendPID(connection);
 
 	      connected = YES;
 
 	      p = PQparameterStatus(connection, "standard_conforming_strings");
-              if (p != 0)
+	      q = PQparameterStatus(connection, "escape_string_warning");
+	      if (0 == q && p != 0 && strcmp(p, "on") == 0)
+		{
+		  /* Standard conforming strings are on and we have no
+		   * option to warn about them, so nothing to do here.
+`		   */
+		}
+              else if (p != 0)
                 {
                   PGresult	*result;
 
